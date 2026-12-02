@@ -719,12 +719,6 @@ export default function Projects({ darkMode }: ProjectsProps) {
                         <RAGDiagram darkMode={darkMode} />
                       </div>
                     )}
-                    {(() => {
-                      // The card shows a diagram, so the real screenshots live here.
-                      const shots =
-                        p.images ?? (p.image && hasCover(p.id) ? [{ src: p.image, caption: 'Dashboard screenshot' }] : []);
-                      return shots.length > 0 ? <ProjectGallery images={shots} darkMode={darkMode} /> : null;
-                    })()}
                     <div className="grid md:grid-cols-2 gap-6 pt-5">
                       <CaseSection darkMode={darkMode} label="Problem" body={[p.problem]} />
                       <CaseSection darkMode={darkMode} label="Approach" body={p.approach} />
@@ -845,50 +839,6 @@ function ProjectPreview({ project, darkMode }: { project: Project; darkMode: boo
         }`}
       >
         {project.categories.join(' · ')}
-      </div>
-    </div>
-  );
-}
-
-function ProjectGallery({
-  images,
-  darkMode,
-}: {
-  images: { src: string; caption: string }[];
-  darkMode: boolean;
-}) {
-  return (
-    <div
-      className={`mt-5 mb-2 rounded-lg border p-4 sm:p-6 ${
-        darkMode ? 'bg-charcoal-soft border-hairline-dark' : 'bg-paper-soft border-hairline'
-      }`}
-    >
-      <p className={`kicker mb-4 ${darkMode ? 'text-brass' : 'text-gold'}`}>Screenshots</p>
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {images.map((img) => (
-          <figure
-            key={img.src}
-            className={`rounded-md overflow-hidden border ${
-              darkMode ? 'border-hairline-dark bg-charcoal' : 'border-hairline bg-paper'
-            }`}
-          >
-            <a href={img.src} target="_blank" rel="noopener noreferrer" className="block">
-              <img
-                src={img.src}
-                alt={img.caption}
-                loading="lazy"
-                className="w-full h-40 object-cover"
-              />
-            </a>
-            <figcaption
-              className={`px-3 py-2 text-[12px] leading-snug ${
-                darkMode ? 'text-cream-soft' : 'text-ink-soft'
-              }`}
-            >
-              {img.caption}
-            </figcaption>
-          </figure>
-        ))}
       </div>
     </div>
   );
