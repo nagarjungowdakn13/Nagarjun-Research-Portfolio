@@ -79,7 +79,7 @@ export const PUBLICATIONS: Publication[] = [
     status: 'Accepted',
     presented: true,
     year: '2026',
-    url: 'https://drive.google.com/file/d/1dRZEEGxu5JasvM3Ywwg1KsZ_Db61LK8L/view?usp=sharing',
+    url: '/papers/AgentShield.pdf',
   },
   {
     title:
@@ -89,7 +89,7 @@ export const PUBLICATIONS: Publication[] = [
     status: 'Accepted',
     presented: true,
     year: '2026',
-    url: 'https://drive.google.com/file/d/1Pdt0ZfYXnVMDf8kE7jsr2gzchhlgL-_J/view?usp=sharing',
+    url: '/papers/Chest-XRay-Dual-Adapter.pdf',
   },
   {
     title:
@@ -107,7 +107,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'IEEE Access',
     status: 'Under Review',
     year: '2026',
-    url: 'https://drive.google.com/file/d/10i3hQAc_XXSbFwsbXZNq0dIuMm1qqb_k/view?usp=sharing',
+    url: '/papers/Conformal-Coverage-Classifier-Switching.pdf',
   },
   {
     title:
@@ -116,7 +116,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: '4th Int. Conf. Data Science and Information System (ICDSIS-2027)',
     status: 'Accepted',
     year: '2026',
-    url: 'https://drive.google.com/file/d/1Js34U5Pc3ou1AQbaWMjBI0JbFESxcXjx/view?usp=sharing',
+    url: '/papers/CausalStress.pdf',
   },
   {
     title:
@@ -125,6 +125,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: '3rd Int. Conf. Computing for Sustainability and Intelligent Future (COMP-SIF 2027)',
     status: 'Submitted',
     year: '2026',
+    url: '/papers/Risk-Controlled-Fidelity-Allocation.pdf',
   },
   {
     title: 'CyberShieldNet: When Does Learned Multimodal Fusion Pay Off for Cyber-Risk Prioritization?',
@@ -132,6 +133,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: '3rd Int. Conf. Computing for Sustainability and Intelligent Future (COMP-SIF 2027)',
     status: 'Submitted',
     year: '2026',
+    url: '/papers/CyberShieldNet.pdf',
   },
   {
     title: 'Quantum-Enhanced Graph Learning for Zero-Day Attack Detection under Distribution Shift',
@@ -139,6 +141,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'NQComp 2027',
     status: 'Accepted',
     year: '2026',
+    url: '/papers/Quantum-Graph-Learning-Zero-Day.pdf',
   },
 ];
 
