@@ -66,7 +66,7 @@ export const PUBLICATIONS: Publication[] = [
   {
     title: 'Scale-Invariant Sharpness Measures and Their Impact on Generalization in Deep Neural Networks',
     authors: 'Nagarjun Gowda K N, Jayaraj U B, Muthukumaran L',
-    venue: 'IEEE I4C 2026, IEEE Xplore',
+    venue: '6th Int. Conf. Circuits, Control, Communication and Computing (I4C 2026), IEEE Xplore',
     status: 'Published',
     year: '2026',
     url: 'https://ieeexplore.ieee.org/document/11760152',
