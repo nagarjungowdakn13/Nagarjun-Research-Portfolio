@@ -44,10 +44,6 @@ const HONORS = [
     title: 'Amazon ML Summer School 2026',
     detail: 'Selected among 2,000 from about 200,000 applicants.',
   },
-  {
-    title: 'Conference presentations',
-    detail: 'Presented papers at IEEE NKCon-2K26 and IEEE ICSSES 2026.',
-  },
 ];
 
 export default function Education({ darkMode }: EducationProps) {
@@ -142,7 +138,7 @@ export default function Education({ darkMode }: EducationProps) {
             <Award size={17} />
             <span className="kicker">Honors &amp; selective programs</span>
           </div>
-          <div className="grid sm:grid-cols-3 gap-6">
+          <div className="grid sm:grid-cols-2 gap-6">
             {HONORS.map((h) => (
               <div key={h.title}>
                 <h3 className={`text-sm font-semibold mb-1 ${strong}`}>{h.title}</h3>

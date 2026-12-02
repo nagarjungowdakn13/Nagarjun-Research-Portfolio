@@ -119,7 +119,8 @@ export const PUBLICATIONS: Publication[] = [
     url: 'https://drive.google.com/file/d/1Js34U5Pc3ou1AQbaWMjBI0JbFESxcXjx/view?usp=sharing',
   },
   {
-    title: 'Risk-Controlled Fidelity Allocation for Energy-Aware Network Intrusion Detection',
+    title:
+      'Saving Compute Without Silently Losing Detections: Risk-Controlled Fidelity Allocation for Energy-Aware Network Intrusion Detection',
     authors: 'Nagarjun Gowda K N, Nakul B, Jayanth Gopala V',
     venue: '3rd Int. Conf. Computing for Sustainability and Intelligent Future (COMP-SIF 2027)',
     status: 'Submitted',
