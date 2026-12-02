@@ -38,7 +38,7 @@ const EXPERIENCE = [
 const HONORS = [
   {
     title: 'AMD AI Engage',
-    detail: 'Selected among the top 100 participants from about 100,000 applicants in India.',
+    detail: 'Selected among the top 100 participants from about 100,000 participants in India.',
   },
   {
     title: 'Amazon ML Summer School 2026',
