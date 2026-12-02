@@ -121,7 +121,7 @@ export const PUBLICATIONS: Publication[] = [
   {
     title:
       'Saving Compute Without Silently Losing Detections: Risk-Controlled Fidelity Allocation for Energy-Aware Network Intrusion Detection',
-    authors: 'Nagarjun Gowda K N, Nakul B, Jayanth Gopala V',
+    authors: 'Nagarjun Gowda K N',
     venue: '3rd Int. Conf. Computing for Sustainability and Intelligent Future (COMP-SIF 2027)',
     status: 'Submitted',
     year: '2026',
@@ -138,7 +138,7 @@ export const PUBLICATIONS: Publication[] = [
   {
     title: 'Quantum-Enhanced Graph Learning for Zero-Day Attack Detection under Distribution Shift',
     authors: 'Nagarjun Gowda K N, Nakul B, Jayanth Gopala V',
-    venue: 'NQComp 2027',
+    venue: '2nd Int. Conf. Next-Gen Quantum and Advanced Computing: Algorithms, Security, and Beyond (NQComp 2027)',
     status: 'Accepted',
     year: '2026',
     url: '/papers/Quantum-Graph-Learning-Zero-Day.pdf',
