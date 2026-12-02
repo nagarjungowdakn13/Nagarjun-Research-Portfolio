@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import RAGDiagram from './RAGDiagram';
+import ProjectCover, { hasCover } from './ProjectCovers';
 import { PUBLICATIONS } from '../data/publications';
 import {
   Activity,
@@ -718,9 +719,12 @@ export default function Projects({ darkMode }: ProjectsProps) {
                         <RAGDiagram darkMode={darkMode} />
                       </div>
                     )}
-                    {p.images && p.images.length > 0 && (
-                      <ProjectGallery images={p.images} darkMode={darkMode} />
-                    )}
+                    {(() => {
+                      // The card shows a diagram, so the real screenshots live here.
+                      const shots =
+                        p.images ?? (p.image && hasCover(p.id) ? [{ src: p.image, caption: 'Dashboard screenshot' }] : []);
+                      return shots.length > 0 ? <ProjectGallery images={shots} darkMode={darkMode} /> : null;
+                    })()}
                     <div className="grid md:grid-cols-2 gap-6 pt-5">
                       <CaseSection darkMode={darkMode} label="Problem" body={[p.problem]} />
                       <CaseSection darkMode={darkMode} label="Approach" body={p.approach} />
@@ -787,6 +791,14 @@ export default function Projects({ darkMode }: ProjectsProps) {
 
 function ProjectPreview({ project, darkMode }: { project: Project; darkMode: boolean }) {
   const Icon = project.icon;
+
+  if (hasCover(project.id)) {
+    return (
+      <div className={`aspect-[15/4] overflow-hidden border-b ${darkMode ? 'border-hairline-dark' : 'border-hairline'}`}>
+        <ProjectCover id={project.id} darkMode={darkMode} />
+      </div>
+    );
+  }
 
   if (project.image) {
     return (
