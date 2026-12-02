@@ -35,49 +35,53 @@ export default function GitHubStats({ darkMode }: GitHubStatsProps) {
   useEffect(() => {
     let cancelled = false;
     const load = async () => {
-      try {
-        const [userRes, reposRes] = await Promise.all([
-          fetch(`https://api.github.com/users/${USERNAME}`),
-          fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`),
-        ]);
-        if (!userRes.ok || !reposRes.ok) return;
-        const user = await userRes.json();
-        const repos: Array<{
-          stargazers_count: number;
-          forks_count: number;
-          language: string | null;
-          fork: boolean;
-        }> = await reposRes.json();
-        if (cancelled) return;
+      // Prefer the cached server endpoint; fall back to GitHub directly if it
+      // is unavailable (e.g. when the site is served without the /api function).
+      for (const url of ['/api/github', `https://api.github.com/users/${USERNAME}`]) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          if (url === '/api/github') {
+            const data: ProfileStats = await res.json();
+            if (!cancelled) setStats(data);
+            return;
+          }
+          const user = await res.json();
+          const reposRes = await fetch(`https://api.github.com/users/${USERNAME}/repos?per_page=100&sort=updated`);
+          if (!reposRes.ok) return;
+          const repos: Array<{
+            stargazers_count: number;
+            forks_count: number;
+            language: string | null;
+            fork: boolean;
+          }> = await reposRes.json();
+          if (cancelled) return;
 
-        const ownRepos = repos.filter((r) => !r.fork);
-        const totalStars = ownRepos.reduce((s, r) => s + (r.stargazers_count || 0), 0);
-        const totalForks = ownRepos.reduce((s, r) => s + (r.forks_count || 0), 0);
-
-        const langCounts: Record<string, number> = {};
-        ownRepos.forEach((r) => {
-          if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
-        });
-        const total = Object.values(langCounts).reduce((a, b) => a + b, 0) || 1;
-        const topLanguages = Object.entries(langCounts)
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 6)
-          .map(([name, count]) => ({ name, count, pct: Math.round((count / total) * 100) }));
-
-        setStats({
-          avatarUrl: user.avatar_url,
-          name: user.name || USERNAME,
-          bio: user.bio,
-          htmlUrl: user.html_url,
-          publicRepos: user.public_repos,
-          followers: user.followers,
-          following: user.following,
-          totalStars,
-          totalForks,
-          topLanguages,
-        });
-      } catch {
-        /* skeleton stays visible */
+          const ownRepos = repos.filter((r) => !r.fork);
+          const langCounts: Record<string, number> = {};
+          ownRepos.forEach((r) => {
+            if (r.language) langCounts[r.language] = (langCounts[r.language] || 0) + 1;
+          });
+          const total = Object.values(langCounts).reduce((x, y) => x + y, 0) || 1;
+          setStats({
+            avatarUrl: user.avatar_url,
+            name: user.name || USERNAME,
+            bio: user.bio,
+            htmlUrl: user.html_url,
+            publicRepos: user.public_repos,
+            followers: user.followers,
+            following: user.following,
+            totalStars: ownRepos.reduce((x, r) => x + (r.stargazers_count || 0), 0),
+            totalForks: ownRepos.reduce((x, r) => x + (r.forks_count || 0), 0),
+            topLanguages: Object.entries(langCounts)
+              .sort((x, y) => y[1] - x[1])
+              .slice(0, 6)
+              .map(([name, count]) => ({ name, count, pct: Math.round((count / total) * 100) })),
+          });
+          return;
+        } catch {
+          /* try the next source; the placeholders stay visible if all fail */
+        }
       }
     };
     load();
@@ -85,10 +89,6 @@ export default function GitHubStats({ darkMode }: GitHubStatsProps) {
       cancelled = true;
     };
   }, []);
-
-  const leetcodeUrl = `https://leetcard.jacoblin.cool/${LEETCODE_USERNAME}?theme=${
-    darkMode ? 'dark' : 'light'
-  }&font=Inter&ext=contest`;
 
   return (
     <section
@@ -127,7 +127,7 @@ export default function GitHubStats({ darkMode }: GitHubStatsProps) {
             >
               leetcode/@{LEETCODE_USERNAME}
             </a>
-            . Stats refresh whenever I push or solve.
+            . Both update automatically: GitHub numbers refresh every 30 minutes and LeetCode numbers every hour.
           </p>
         </div>
 
@@ -249,14 +249,7 @@ export default function GitHubStats({ darkMode }: GitHubStatsProps) {
 
         <Card darkMode={darkMode} title="LeetCode — problem solving practice">
           <div className="grid lg:grid-cols-2 gap-8 items-center w-full">
-            <div className="flex justify-center">
-              <img
-                src={leetcodeUrl}
-                alt={`${LEETCODE_USERNAME} LeetCode stats and contest rating`}
-                loading="lazy"
-                className="w-full max-w-md h-auto"
-              />
-            </div>
+            <LeetCodeStats darkMode={darkMode} />
 
             <div className="space-y-5">
               <p className={`text-[15px] leading-relaxed ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>
@@ -343,6 +336,116 @@ export default function GitHubStats({ darkMode }: GitHubStatsProps) {
         </Card>
       </div>
     </section>
+  );
+}
+
+interface LeetCodeData {
+  ranking: number | null;
+  solved: { all: number; easy: number; medium: number; hard: number };
+  totals: { all: number; easy: number; medium: number; hard: number };
+  streak: number | null;
+  activeDays: number | null;
+  contest: { rating: number; attended: number; globalRanking: number; topPercentage: number } | null;
+}
+
+function LeetCodeStats({ darkMode }: { darkMode: boolean }) {
+  const [data, setData] = useState<LeetCodeData | null>(null);
+  const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch('/api/leetcode')
+      .then((r) => (r.ok ? r.json() : Promise.reject(new Error(String(r.status)))))
+      .then((d: LeetCodeData) => {
+        if (!cancelled) setData(d);
+      })
+      .catch(() => {
+        if (!cancelled) setFailed(true);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const strong = darkMode ? 'text-cream' : 'text-ink';
+  const soft = darkMode ? 'text-cream-soft' : 'text-ink-soft';
+  const accent = darkMode ? 'text-brass' : 'text-gold';
+  const track = darkMode ? 'bg-white/10' : 'bg-ink/10';
+
+  if (failed) {
+    return (
+      <div className={`text-center text-sm ${soft}`}>
+        Live stats are unavailable right now.{' '}
+        <a
+          href={`https://leetcode.com/u/${LEETCODE_USERNAME}/`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`underline underline-offset-4 ${accent}`}
+        >
+          View the profile on LeetCode
+        </a>
+        .
+      </div>
+    );
+  }
+
+  const fmt = (n: number | null | undefined) => (n == null ? '—' : n.toLocaleString('en-US'));
+  const rows: { label: string; key: 'easy' | 'medium' | 'hard'; color: string }[] = [
+    { label: 'Easy', key: 'easy', color: 'bg-emerald-500' },
+    { label: 'Medium', key: 'medium', color: darkMode ? 'bg-brass' : 'bg-gold' },
+    { label: 'Hard', key: 'hard', color: 'bg-rose-500' },
+  ];
+
+  return (
+    <div className="w-full max-w-md mx-auto">
+      <div className="flex items-baseline gap-2 mb-1">
+        <span className={`font-serif text-5xl font-medium tabular-nums ${strong}`}>
+          {data ? <CountUp value={data.solved.all} /> : '—'}
+        </span>
+        <span className={`text-sm ${soft}`}>/ {fmt(data?.totals.all)} solved</span>
+      </div>
+      <p className={`text-xs mb-6 ${soft}`}>Global ranking #{fmt(data?.ranking)}</p>
+
+      <div className="space-y-3 mb-6">
+        {rows.map(({ label, key, color }) => {
+          const solved = data?.solved[key] ?? 0;
+          const total = data?.totals[key] ?? 1;
+          return (
+            <div key={key}>
+              <div className="flex justify-between text-xs mb-1">
+                <span className={`font-medium ${strong}`}>{label}</span>
+                <span className={`tabular-nums ${soft}`}>
+                  {data ? `${fmt(solved)} / ${fmt(total)}` : '—'}
+                </span>
+              </div>
+              <div className={`h-1.5 rounded-full overflow-hidden ${track}`}>
+                <div
+                  className={`h-full rounded-full transition-[width] duration-700 ${color}`}
+                  style={{ width: data ? `${Math.min(100, (solved / total) * 100)}%` : '0%' }}
+                />
+              </div>
+            </div>
+          );
+        })}
+      </div>
+
+      <div
+        className={`grid grid-cols-3 gap-px rounded-lg border overflow-hidden ${
+          darkMode ? 'border-hairline-dark bg-hairline-dark' : 'border-hairline bg-hairline'
+        }`}
+      >
+        {[
+          { label: 'Day streak', value: fmt(data?.streak) },
+          { label: 'Active days', value: fmt(data?.activeDays) },
+          { label: 'Contest rating', value: fmt(data?.contest?.rating) },
+        ].map(({ label, value }) => (
+          <div key={label} className={`py-3 px-2 text-center ${darkMode ? 'bg-charcoal' : 'bg-paper'}`}>
+            <span className={`block font-serif text-xl font-medium tabular-nums ${accent}`}>{value}</span>
+            <span className={`block text-[10px] uppercase tracking-wider mt-1 ${soft}`}>{label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
   );
 }
 

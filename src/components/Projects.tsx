@@ -5,6 +5,7 @@ import {
   Activity,
   AlertTriangle,
   Atom,
+  CalendarClock,
   Brain,
   ChevronDown,
   ChevronUp,
@@ -18,6 +19,7 @@ import {
   Shield,
   Sparkles,
   Terminal,
+  Ticket,
   type LucideIcon,
 } from 'lucide-react';
 
@@ -48,6 +50,8 @@ interface Project {
   paper?: string;
   /** Smaller engineering projects, listed compactly below the main grid. */
   minor?: boolean;
+  /** Shown only when the Backend filter is selected, not under All. */
+  backendOnly?: boolean;
 }
 
 const PROJECTS: Project[] = [
@@ -342,6 +346,75 @@ const PROJECTS: Project[] = [
     github: 'https://github.com/nagarjungowdakn13/Network-Anamoly-Detection',
   },
   {
+    id: 'seatvault',
+    backendOnly: true,
+    title: 'SeatVault — Concurrency-Safe Event Ticketing Platform',
+    tagline: 'Spring Boot 3 booking backend built for high-demand ticket drops: zero overselling, idempotent payments, a Redis waiting room, and signed QR e-tickets.',
+    categories: ['Backend'],
+    icon: Ticket,
+    problem:
+      'When thousands of people try to buy the same seats at once, a naive booking system oversells, double-charges on retried payments, and falls over under the spike. The backend has to guarantee that exactly one buyer gets each seat, whatever the traffic.',
+    approach: [
+      'Locked seats with SELECT FOR UPDATE (or optimistic retry) so exactly one user can hold a seat, and released abandoned holds after 5 minutes with a scheduled job.',
+      'Made payments idempotent with a unique (booking_id, idempotency_key) constraint, so a retried request can never charge twice.',
+      'Built a virtual waiting room for high-demand events: a Redis sorted-set FIFO queue that admits batches of 50 every 10 seconds and issues short-lived admission tokens.',
+      'Generated PDF e-tickets on demand with QR codes carrying HMAC-SHA256 signed tokens, verified at the gate by scanner accounts; duplicate scans are recorded once even with concurrent scanners.',
+    ],
+    architecture: [
+      'Client → Spring Boot 3.3 (request-ID filter → Redis rate limiter → JWT filter)',
+      'PostgreSQL 16 + Flyway: events, seats, bookings, payments, check-ins',
+      'Redis 7: waiting-room ZSET, refresh tokens + revocation blocklist, atomic Lua rate limits',
+      'OpenPDF + ZXing e-tickets → /tickets/verify gate check-in → Prometheus metrics',
+    ],
+    stack: ['Java 17', 'Spring Boot 3', 'PostgreSQL', 'Redis', 'Spring Security', 'JWT', 'Flyway', 'Testcontainers', 'Prometheus', 'GitHub Actions'],
+    challenges: [
+      'Admission tokens are re-checked rather than consumed, so a buyer who loses one seat race does not have to queue again.',
+      'X-Forwarded-For is trusted only from an allowlist of proxies, so clients cannot spoof their IP to dodge rate limits.',
+      'A startup guard halts the app in production if the JWT secret, HMAC secret, or admin password are still at their development defaults.',
+      'The payment gateway is still a simulated provider; wiring a real Stripe or Razorpay integration is an explicit, tracked decision rather than a hidden gap.',
+    ],
+    impact: [
+      'Zero overselling under concurrent load, verified with Testcontainers integration tests against real Postgres and Redis.',
+      'JWT auth with 15-minute access tokens, 7-day Redis refresh tokens, and logout that revokes both.',
+      'CI quality gates: JaCoCo line-coverage floor, OWASP Dependency-Check failing on CVSS ≥ 7.0, and a Trivy image scan failing on HIGH/CRITICAL CVEs.',
+    ],
+    github: 'https://github.com/nagarjungowdakn13/Event-Ticket-Booking-platform',
+  },
+  {
+    id: 'timetable',
+    backendOnly: true,
+    title: 'Timetable Generator — Constraint-Based Scheduling Backend',
+    tagline: 'Multi-tenant scheduling service that generates college timetables with Google OR-Tools (CP-SAT) as background jobs, behind an Express + MongoDB API.',
+    categories: ['Backend'],
+    icon: CalendarClock,
+    image: 'https://raw.githubusercontent.com/nagarjungowdakn13/Timetable/main/assets/images/image.png',
+    problem:
+      'Colleges build timetables by hand across faculties, subjects, classes, and teaching loads. Every change risks clashes, and finding a valid schedule by trial and error takes days.',
+    approach: [
+      'Modelled scheduling as a constraint-satisfaction problem and solved it with the CP-SAT solver from Google OR-Tools in a separate Python FastAPI service.',
+      'Ran generation as asynchronous background jobs with progress tracking, so long solves never block the API.',
+      'Added pre-generation health checks that flag impossible inputs (for example, more teaching hours than available slots) before the solver runs.',
+      'Built a multi-tenant data model: a superadmin manages colleges, and each college admin manages its own faculties, subjects, classes, and allocations.',
+    ],
+    architecture: [
+      'Node.js / Express API (JWT + cookie auth) → MongoDB via Mongoose',
+      'Generator orchestration → Python FastAPI solver service (OR-Tools CP-SAT, Pydantic models)',
+      'Async job queue with progress tracking → manual-edit validation → Excel export',
+    ],
+    stack: ['Node.js', 'Express', 'MongoDB', 'Python', 'FastAPI', 'OR-Tools (CP-SAT)', 'JWT', 'Vitest', 'Pytest'],
+    challenges: [
+      'Keeping manual edits valid: every drag-and-drop change is re-validated against the same constraints the solver uses.',
+      'Separating the solver into its own service, so the optimisation code can be tested and scaled independently of the API.',
+      'Isolating tenants so the data and jobs of one college can never leak into another.',
+    ],
+    impact: [
+      'Generates clash-free timetables automatically, with manual fine-tuning on top.',
+      'Exports finished timetables as formatted Excel files.',
+      'Tested on both sides: Vitest for the API and Pytest for the solver.',
+    ],
+    github: 'https://github.com/nagarjungowdakn13/Timetable',
+  },
+  {
     id: 'windows-automation',
     minor: true,
     title: 'Windows Desktop Automation Framework',
@@ -433,8 +506,9 @@ export default function Projects({ darkMode }: ProjectsProps) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
   const visible = useMemo(() => {
-    if (filter === 'All') return PROJECTS;
-    return PROJECTS.filter((p) => p.categories.includes(filter));
+    if (filter === 'All') return PROJECTS.filter((p) => !p.backendOnly);
+    if (filter === 'Backend') return PROJECTS.filter((p) => p.categories.includes('Backend'));
+    return PROJECTS.filter((p) => p.categories.includes(filter) && !p.backendOnly);
   }, [filter]);
   const main = visible.filter((p) => !p.minor);
   const minor = visible.filter((p) => p.minor);
