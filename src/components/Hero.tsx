@@ -61,11 +61,11 @@ export default function Hero({ darkMode }: HeroProps) {
 
           {/* Headline */}
           <h1
-            className={`font-serif text-center text-4xl sm:text-5xl lg:text-6xl font-medium mb-6 leading-[1.15] tracking-tight ${
+            className={`font-serif text-center text-[26px] sm:text-4xl lg:text-5xl font-medium mb-6 leading-[1.2] tracking-wide [text-wrap:balance] ${
               darkMode ? 'text-cream' : 'text-ink'
             }`}
           >
-            Nagarjun Gowda K N
+            NAGARJUN GOWDA KANCHANAHALLI NINGE GOWDA
           </h1>
 
           <p
