@@ -1,29 +1,33 @@
-import { Atom, Brain, Code2, GraduationCap, MapPin, ServerCog, ShieldCheck } from 'lucide-react';
+import { Activity, Award, Briefcase, Cpu, GraduationCap, MapPin, ShieldCheck, Target } from 'lucide-react';
 
 interface AboutProps {
   darkMode: boolean;
 }
 
-const FOCUS_AREAS = [
+const RESEARCH_THEMES = [
   {
-    icon: Brain,
-    title: 'AI / ML Research',
-    body: 'RAG pipelines, LLM evaluation, energy-aware inference, and multi-agent systems. I treat ML as a research problem as much as an engineering one — pipelines, eval harnesses, statistical validation, not just notebooks.',
+    icon: Target,
+    title: 'Uncertainty & risk control',
+    body: 'Conformal prediction and risk-controlled decisions that keep their guarantees when the deployment setting changes: classifier switching, class imbalance, and compute budgets.',
+    papers: 'Conformal Coverage (IEEE Access) · Streaming Fraud (ESWA) · Risk-Controlled Fidelity · AgentShield',
+  },
+  {
+    icon: Activity,
+    title: 'Distribution shift & robust evaluation',
+    body: 'Testing whether models still work on attack families, regimes, and interventions they were not trained on, and reporting clearly when they do not.',
+    papers: 'Quantum Graph Learning (NQComp) · CausalStress (ICDSIS) · CyberShieldNet',
   },
   {
     icon: ShieldCheck,
-    title: 'Cybersecurity & Autonomous Defense',
-    body: 'Real-time intrusion detection, autonomous threat response, and explainable fraud detection that has to survive contact with attackers actively trying to fool it.',
+    title: 'Explainable & autonomous security',
+    body: 'Intrusion detection, incident correlation, and graduated response where every alert and every action can be traced to evidence.',
+    papers: 'AI-NIDPS (IEEE Xplore) · AgentShield (NKCon) · CARTOGRAPH',
   },
   {
-    icon: Atom,
-    title: 'Quantum Computing & PQC',
-    body: 'Quantum risk assessment, cryptographic agility, and empirical benchmarking of post-quantum algorithms (ML-KEM, ML-DSA, SLH-DSA) against classical schemes — quantifying claims instead of assuming them.',
-  },
-  {
-    icon: ServerCog,
-    title: 'Backend & Systems',
-    body: 'FastAPI / Flask services, REST APIs, async workers, vector stores, Docker deployments. I care about clean boundaries, idempotent jobs, and getting failure modes right.',
+    icon: Cpu,
+    title: 'Efficient & generalizable deep learning',
+    body: 'Adaptive inference, curvature-based generalization measures, and parameter-efficient adapters that run on one small GPU.',
+    papers: 'Energy-Aware Inference (IEEE Xplore) · Scale-Invariant Sharpness (IEEE Xplore) · Chest X-Ray Adapters (ICSSES)',
   },
 ];
 
@@ -44,7 +48,7 @@ export default function About({ darkMode }: AboutProps) {
               darkMode ? 'text-cream' : 'text-ink'
             }`}
           >
-            A researcher at the intersection of AI, cybersecurity, and quantum computing.
+            Making machine learning reliable enough to trust with real decisions.
           </h2>
         </div>
 
@@ -71,18 +75,19 @@ export default function About({ darkMode }: AboutProps) {
 
             <div className="mt-8 space-y-3 max-w-xs mx-auto lg:mx-0">
               {[
+                { icon: GraduationCap, label: 'B.E. CSE, BMS Institute of Technology and Management (2023 – 2027)' },
+                { icon: Award, label: 'CGPA 9.33 / 10 · top 5% of ~500' },
+                { icon: Briefcase, label: 'Founding Member & Head of R&D, Arventiq Labs' },
+                { icon: GraduationCap, label: 'Applying: MS in Computer Science, Fall 2027' },
                 { icon: MapPin, label: 'Bengaluru, Karnataka, India' },
-                { icon: GraduationCap, label: 'B.E. Computer Science Engineering' },
-                { icon: GraduationCap, label: 'Applying — MS in Computer Science, Fall 2027' },
-                { icon: Code2, label: 'Python • Java • TypeScript • SQL' },
               ].map(({ icon: Icon, label }) => (
                 <div
                   key={label}
-                  className={`flex items-center gap-3 text-sm ${
+                  className={`flex items-start gap-3 text-sm ${
                     darkMode ? 'text-cream-soft' : 'text-ink-soft'
                   }`}
                 >
-                  <Icon size={15} className={darkMode ? 'text-brass' : 'text-gold'} />
+                  <Icon size={15} className={`mt-0.5 flex-shrink-0 ${darkMode ? 'text-brass' : 'text-gold'}`} />
                   <span>{label}</span>
                 </div>
               ))}
@@ -97,43 +102,41 @@ export default function About({ darkMode }: AboutProps) {
               }`}
             >
               <p>
-                I'm a Computer Science engineer and researcher who fell for this work the hard way — chasing a
-                bug, a proof, or an experiment that wouldn't quite converge until far too late at night, and
-                realizing I didn't want to stop. That pull now runs across three areas I'm genuinely passionate
-                about — <span className={`font-medium ${darkMode ? 'text-cream' : 'text-ink'}`}>AI/ML,
-                cybersecurity, and quantum computing</span> — which I've turned into a growing body of
-                published and under-review research, not just side projects.
+                I'm a final-year Computer Science student who got into research by chasing experiments that
+                wouldn't quite converge until far too late at night, and realizing I didn't want to stop. Over
+                the past two years that turned into eleven papers. Three are published in IEEE Xplore and four more
+                are accepted. Most of them come back to one question: <span className={`font-medium ${darkMode ? 'text-cream' : 'text-ink'}`}>when can we trust what a model tells us, and how do we know when to stop trusting it</span>.
               </p>
               <p>
-                In <span className={`font-medium ${darkMode ? 'text-cream' : 'text-ink'}`}>AI/ML</span>, I care
-                about the gap between a demo and a system worth trusting: RAG pipelines that know when to say
-                "I don't know," LLM evaluation harnesses that catch regressions before users do, energy-aware
-                inference that doesn't trade accuracy for efficiency blindly, and multi-agent systems whose
-                decisions are explainable rather than merely plausible.
+                A model that is 95% accurate on a benchmark can still fail silently in deployment. It can lose its
+                coverage guarantee when traffic is routed to a cheaper classifier, miss most frauds under class
+                imbalance, or miss every attack from a family it never saw. I work on the tools that catch this:{' '}
+                <span className={`font-medium ${darkMode ? 'text-cream' : 'text-ink'}`}>conformal prediction</span>, drift detection, causal stress tests, and explanations an analyst can audit.
+                Network security is my main testbed, because there the data shifts constantly and every error
+                has a cost.
               </p>
               <p>
-                In <span className={`font-medium ${darkMode ? 'text-cream' : 'text-ink'}`}>cybersecurity</span>,
-                I'm drawn to the adversarial edge — real-time intrusion detection, autonomous threat response,
-                and fraud detection that has to survive contact with attackers actively trying to fool it. Here,
-                explainability isn't a nice-to-have: a fraud flag or an intrusion alert is worthless in a
-                dispute or an audit if nobody can say why the model raised it.
+                I also care about how results are reported. Several of my papers include negative findings:
+                a quantum model that lost to a plain MLP, a drift detector that didn't transfer to real data,
+                a flat-minima correlation that flipped sign on CIFAR-10. I report them because they are part of
+                what the experiment showed.
               </p>
               <p>
-                <span className={`font-medium ${darkMode ? 'text-cream' : 'text-ink'}`}>Quantum computing</span>{' '}
-                is where I go looking for what's next — assessing how exposed today's cryptography is to
-                tomorrow's quantum attacks and benchmarking post-quantum algorithms against classical ones,
-                treating "quantum risk" as something to measure, not market. It's also the clearest reason I'm
-                applying to graduate study: I want to go past what a side project can prove, with the same
-                statistical rigor and honesty about limitations I'd want from any published result.
+                Outside research I lead R&D at Arventiq Labs, an education platform used by 1,000+ learners across
+                three universities, which keeps me honest about what it takes to run software for real users.
+                I'm applying to MS programs to work on reliable and trustworthy ML with faculty whose groups take
+                uncertainty quantification, robustness, and ML security seriously. Quantum machine learning and
+                post-quantum cryptography remain a secondary interest that I keep testing empirically.
               </p>
             </div>
 
-            {/* Focus areas */}
-            <div className="grid sm:grid-cols-2 gap-4 pt-2">
-              {FOCUS_AREAS.map(({ icon: Icon, title, body }) => (
+            {/* Research themes */}
+            <p className={`kicker pt-2 ${darkMode ? 'text-brass' : 'text-gold'}`}>Research themes</p>
+            <div className="grid sm:grid-cols-2 gap-4">
+              {RESEARCH_THEMES.map(({ icon: Icon, title, body, papers }) => (
                 <div
                   key={title}
-                  className={`group p-5 rounded-lg border transition-all duration-300 hover:-translate-y-1 ${
+                  className={`group flex flex-col p-5 rounded-lg border transition-all duration-300 hover:-translate-y-1 ${
                     darkMode
                       ? 'border-hairline-dark hover:border-brass/40 shadow-card-dark hover:shadow-card-dark-hover'
                       : 'border-hairline hover:border-gold/40 shadow-card hover:shadow-card-hover'
@@ -148,8 +151,15 @@ export default function About({ darkMode }: AboutProps) {
                   <h3 className={`font-semibold mb-1.5 text-sm ${darkMode ? 'text-cream' : 'text-ink'}`}>
                     {title}
                   </h3>
-                  <p className={`text-sm leading-relaxed ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>
+                  <p className={`text-sm leading-relaxed mb-3 ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>
                     {body}
+                  </p>
+                  <p
+                    className={`text-[11px] leading-snug mt-auto pt-3 border-t ${
+                      darkMode ? 'border-hairline-dark text-cream-soft/70' : 'border-hairline text-ink-soft/70'
+                    }`}
+                  >
+                    {papers}
                   </p>
                 </div>
               ))}

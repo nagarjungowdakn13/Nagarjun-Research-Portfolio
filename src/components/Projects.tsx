@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import RAGDiagram from './RAGDiagram';
+import { PUBLICATIONS } from '../data/publications';
 import {
   Activity,
   AlertTriangle,
@@ -8,6 +9,7 @@ import {
   ChevronDown,
   ChevronUp,
   ExternalLink,
+  FileText,
   FlaskConical,
   Gauge,
   Github,
@@ -16,6 +18,7 @@ import {
   Shield,
   Sparkles,
   Terminal,
+  type LucideIcon,
 } from 'lucide-react';
 
 interface ProjectsProps {
@@ -30,7 +33,7 @@ interface Project {
   tagline: string;
   categories: Category[];
   featured?: boolean;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: LucideIcon;
   image?: string;
   images?: { src: string; caption: string }[];
   problem: string;
@@ -41,9 +44,52 @@ interface Project {
   impact: string[];
   github: string;
   liveUrl?: string;
+  /** Title prefix of a related entry in data/publications.ts. */
+  paper?: string;
+  /** Smaller engineering projects, listed compactly below the main grid. */
+  minor?: boolean;
 }
 
 const PROJECTS: Project[] = [
+  {
+    id: 'cartograph',
+    title: 'CARTOGRAPH — Autonomous Cyber Threat Detection & Response',
+    tagline: 'Evolution of CyberShieldNet: ML detection, graph/temporal correlation, and an LLM investigator behind policy-gated autonomous response.',
+    categories: ['Security', 'AI/ML'],
+    featured: true,
+    icon: Radar,
+    image:
+      'https://raw.githubusercontent.com/nagarjungowdakn13/Autonomous-AI-System-for-Real-Time-Cyber-Threat-Detection-Investigation-and-Response/main/screenshots/02_overview.png',
+    problem:
+      'The research question driving this project: can heterogeneous, temporally distributed security telemetry be turned into reliable, explainable, risk-aware autonomous defense decisions — while minimizing false positives and unnecessary interventions?',
+    approach: [
+      'Built a detection layer spanning rules, random forests, XGBoost, isolation forests, neural networks, and hybrid ensembles — then compared them empirically instead of assuming the fanciest model wins.',
+      'Combined temporal and graph-based correlation to fuse fragmented alerts into coherent incidents.',
+      'Added an LLM-grounded investigation step (with a deterministic templated fallback when no API key is supplied) so decisions come with human-readable reasoning.',
+      'Gated every automated response behind policy checks and verification — autonomy with a leash, not autonomy by default.',
+    ],
+    architecture: [
+      'Ingestion → feature extraction → ML detection (rules / RF / XGBoost / isolation forest / NN / hybrid)',
+      'Temporal + graph correlation → explainable risk scoring',
+      'LLM investigation (grounded, with templated fallback) → policy engine',
+      'Policy-gated response + verification → cyber-range validation → API/dashboard',
+    ],
+    stack: ['Python', 'FastAPI', 'Neo4j', 'Kafka', 'PostgreSQL', 'React', 'TypeScript', 'Prometheus', 'Grafana'],
+    challenges: [
+      'Early statistical claims lacked rigor — rebuilt experiments with bootstrap confidence intervals and repeated trials before trusting any comparison.',
+      'Hybrid and random-forest models were statistically indistinguishable on cyber-range data but diverged on public benchmarks — a reminder that benchmark performance doesn\'t always transfer.',
+      'Graph-only correlation over-merged unrelated alerts; temporal reasoning turned out to be independently necessary, not redundant.',
+      'Found and closed a real security gap: startup validation now blocks running in full mode with insecure default JWT secrets.',
+    ],
+    impact: [
+      'Hybrid model reached F1 0.802 on the NSL-KDD benchmark, best of five models tested.',
+      'Hybrid tied random forest on the Docker cyber range (7 attacks, 11 experiments, 5 seeds, bootstrap CIs), so the benchmark win did not transfer.',
+      'Temporal correlation cut alerts 5.2×; graph-only correlation merged a whole window into one 281-node cluster.',
+      'Explicitly scoped as a research platform, not production-ready — a limitation stated up front rather than discovered later.',
+    ],
+    github: 'https://github.com/nagarjungowdakn13/Autonomous-AI-System-for-Real-Time-Cyber-Threat-Detection-Investigation-and-Response',
+    paper: 'CyberShieldNet',
+  },
   {
     id: 'quantum-shield',
     title: 'QuantumShield — Post-Quantum Cryptographic Migration Platform',
@@ -84,44 +130,6 @@ const PROJECTS: Project[] = [
     github: 'https://github.com/nagarjungowdakn13/AI-Driven-Post-Quantum-Cryptographic-Migration-Quantum-Risk-Intelligence-Platform',
   },
   {
-    id: 'cartograph',
-    title: 'CARTOGRAPH — Autonomous Cyber Threat Detection & Response',
-    tagline: 'Fuses ML detection, graph/temporal correlation, and an LLM investigator into policy-gated autonomous defense.',
-    categories: ['Security', 'AI/ML'],
-    featured: true,
-    icon: Radar,
-    image:
-      'https://raw.githubusercontent.com/nagarjungowdakn13/Autonomous-AI-System-for-Real-Time-Cyber-Threat-Detection-Investigation-and-Response/main/screenshots/02_overview.png',
-    problem:
-      'The research question driving this project: can heterogeneous, temporally distributed security telemetry be turned into reliable, explainable, risk-aware autonomous defense decisions — while minimizing false positives and unnecessary interventions?',
-    approach: [
-      'Built a detection layer spanning rules, random forests, XGBoost, isolation forests, neural networks, and hybrid ensembles — then compared them empirically instead of assuming the fanciest model wins.',
-      'Combined temporal and graph-based correlation to fuse fragmented alerts into coherent incidents.',
-      'Added an LLM-grounded investigation step (with a deterministic templated fallback when no API key is supplied) so decisions come with human-readable reasoning.',
-      'Gated every automated response behind policy checks and verification — autonomy with a leash, not autonomy by default.',
-    ],
-    architecture: [
-      'Ingestion → feature extraction → ML detection (rules / RF / XGBoost / isolation forest / NN / hybrid)',
-      'Temporal + graph correlation → explainable risk scoring',
-      'LLM investigation (grounded, with templated fallback) → policy engine',
-      'Policy-gated response + verification → cyber-range validation → API/dashboard',
-    ],
-    stack: ['Python', 'FastAPI', 'Neo4j', 'Kafka', 'PostgreSQL', 'React', 'TypeScript', 'Prometheus', 'Grafana'],
-    challenges: [
-      'Early statistical claims lacked rigor — rebuilt experiments with bootstrap confidence intervals and repeated trials before trusting any comparison.',
-      'Hybrid and random-forest models were statistically indistinguishable on cyber-range data but diverged on public benchmarks — a reminder that benchmark performance doesn\'t always transfer.',
-      'Graph-only correlation over-merged unrelated alerts; temporal reasoning turned out to be independently necessary, not redundant.',
-      'Found and closed a real security gap: startup validation now blocks running in full mode with insecure default JWT secrets.',
-    ],
-    impact: [
-      'Hybrid model reached F1 0.802 on the NSL-KDD benchmark, best of five models tested.',
-      'Temporal correlation delivered an 11.9x ± 9.7 alert reduction; graph correlation alone reached 120.6x ± 45.7 but over-merged distinct incidents.',
-      '8 of 11 planned experiments executed end-to-end with statistical validation, not estimates.',
-      'Explicitly scoped as a research platform, not production-ready — a limitation stated up front rather than discovered later.',
-    ],
-    github: 'https://github.com/nagarjungowdakn13/Autonomous-AI-System-for-Real-Time-Cyber-Threat-Detection-Investigation-and-Response',
-  },
-  {
     id: 'researchmind-q',
     title: 'ResearchMind-Q — Evidence-Grounded AI Research Assistant',
     tagline: 'Human-gated AI agents that run the scientific workflow — hypothesis to statistics to conclusion — across AI, quantum computing, and cybersecurity.',
@@ -160,47 +168,80 @@ const PROJECTS: Project[] = [
     github: 'https://github.com/nagarjungowdakn13/Autonomous-AI-Research-Experimentation-Platform-for-AI-Quantum-Computing-and-Cybersecurity',
   },
   {
-    id: 'rag-qa',
-    title: 'RAG-based AI Question Answering System',
-    tagline: 'Production-grade retrieval pipeline with FastAPI, FAISS, and HuggingFace embeddings.',
-    categories: ['AI/ML', 'Backend'],
+    id: 'fraud-detection',
+    title: 'xai-fraud-detection — Real-Time Explainable Fraud Detection Platform',
+    tagline: 'Streaming microservices platform combining ensemble ML, graph learning, and SHAP explanations for transaction fraud.',
+    categories: ['AI/ML', 'Security'],
     featured: true,
-    icon: Brain,
-    image:
-      'https://raw.githubusercontent.com/nagarjungowdakn13/RAG-based-AI-Question-Answering-System/main/docs/images/dashboard-overview.png',
+    icon: AlertTriangle,
     problem:
-      'Out-of-the-box LLMs hallucinate confidently on private or domain-specific knowledge. Teams need answers grounded in their own documents — with citations, not vibes.',
+      'Fraud rings hide in the relationships between users and merchants, not in single transactions — and a fraud score is useless in a dispute if nobody can explain it.',
     approach: [
-      'Chunked source documents with overlap to preserve context across boundaries.',
-      'Generated dense embeddings via HuggingFace sentence-transformers and indexed them in FAISS for sub-100ms vector search.',
-      'Wrapped retrieval + answer synthesis behind a FastAPI service with typed request/response schemas.',
-      'Added a hallucination guardrail: answers cite the chunks they were grounded in, and questions with no high-similarity matches return "I don\'t know" instead of inventing.',
+      'Combined an ensemble (Isolation Forest, Random Forest, autoencoder) with a GraphSAGE edge classifier over user–merchant interactions, plus Neo4j community detection for fraud rings.',
+      'Streamed transactions through Kafka and Flink so scoring happens as events arrive, not in nightly batches.',
+      'Attached SHAP feature attributions to every decision, with rule-based, temporal, and behavioral context layers.',
+      'Closed the loop with analyst case queues whose resolved labels feed online retraining, with score-drift tracking.',
     ],
     architecture: [
-      'Client → FastAPI /ask endpoint',
-      'Embed query (sentence-transformers) → FAISS top-k retrieval',
-      'Re-rank + assemble context window → LLM completion',
-      'Response = { answer, sources[], confidence } returned to client',
+      'Kafka ingestion → Flink streaming aggregates → ML engine (ensemble + GraphSAGE)',
+      'Neo4j graph store → fraud-ring mining and interactive graph view',
+      'Flask API (JWT multi-tenant isolation) → React/Vite analyst dashboard and case manager',
+      'Benchmark module: k-fold runs, bootstrap CIs, DeLong / McNemar tests, calibration plots',
     ],
-    stack: ['Python', 'FastAPI', 'FAISS', 'HuggingFace', 'sentence-transformers', 'Docker'],
+    stack: ['Python', 'Flask', 'React', 'Kafka', 'Flink', 'Neo4j', 'MongoDB', 'PyTorch Geometric', 'scikit-learn', 'SHAP', 'Docker'],
     challenges: [
-      'Tuning chunk size + overlap — too small loses context, too large dilutes the embedding signal.',
-      'Building a guardrail that distinguishes "low-confidence answer" from "no answer", instead of letting the model fill the gap.',
-      'Keeping the index reproducible: deterministic chunking, versioned embeddings, and rebuild scripts.',
+      'Retracted earlier headline numbers (accuracy, latency, false-positive reduction) that the repository could not reproduce, and rebuilt evaluation around committed benchmark artifacts instead.',
+      'Imbalanced data makes ROC-AUC flattering: the ULB baseline reached ROC-AUC 0.980 but only 4.6% precision at the default 0.5 threshold, so the benchmark reports PR-AUC, precision/recall at fixed operating points, and calibration instead.',
+      'On IEEE-CIS the baseline caught no fraud at a 0.5 threshold despite ROC-AUC 0.749 — a direct argument for threshold selection by cost, not by default.',
     ],
     impact: [
-      'Source-grounded answers traceable to original document chunks.',
-      'Modular pipeline — embedding model, vector store, and LLM are swappable.',
-      'Containerized for reproducible deployment.',
+      'Baseline benchmarks on two public datasets: ULB (ROC-AUC 0.980, PR-AUC 0.638) and IEEE-CIS (ROC-AUC 0.749, PR-AUC 0.123).',
+      'Every fraud decision ships with a plain-language SHAP explanation for analysts and dispute handling.',
+      'Multi-tenant isolation, audit trails, and GDPR retention and erasure jobs built into the platform.',
     ],
-    github: 'https://github.com/nagarjungowdakn13/RAG-based-AI-Question-Answering-System',
+    github: 'https://github.com/nagarjungowdakn13/xai-fraud-detection',
+    paper: 'Entity-Grounded Explanations',
+  },
+  {
+    id: 'cybershieldnet',
+    title: 'CyberShieldNet — When Does Learned Multimodal Fusion Pay Off?',
+    tagline: 'Controlled study of expert-set vs. learned vs. neural fusion of graph, temporal, and behavioral risk signals, validated on 58 days of LANL logs.',
+    categories: ['Security', 'AI/ML'],
+    featured: true,
+    icon: Shield,
+    image: 'https://raw.githubusercontent.com/nagarjungowdakn13/CyberShieldNet/main/docs/screenshots/overview.png',
+    problem:
+      'Threat detection systems usually look at one signal in isolation: IP reputation, login patterns, or graph connectivity. Real attackers light up several signals weakly. Fusing those signals should help, but it is rarely tested whether learning the fusion weights beats weights an expert sets by hand.',
+    approach: [
+      'Built three independent risk signals: graph (entity relationships), temporal (sequence patterns), and behavioral (per-user baselines).',
+      'Compared three ways to fuse them into one ranked list of entities: expert-set weights, learned weights, and a neural fusion model.',
+      'Ran a 10-seed controlled study, then checked the conclusions on 58 days of real LANL authentication logs.',
+      'Surfaced the top contributing signals per entity so an analyst can see why it was ranked high.',
+    ],
+    architecture: [
+      'Raw events → 3 parallel signal pipelines (graph / temporal / behavioral)',
+      'Per-modality risk scores → fusion (expert / learned / neural) → ranked entities',
+      'Explainability layer surfaces top contributing signals',
+    ],
+    stack: ['Python', 'PyTorch', 'NetworkX', 'pandas', 'scikit-learn', 'FastAPI', 'React'],
+    challenges: [
+      'Unconstrained learned fusion collapsed on LANL (Recall@50 of 0.032), well below the hand-set baseline.',
+      'Constraining learned weights to the expected sign fixed the collapse and stayed stable across regularization strengths.',
+      'Per-user baselines drift over time, so the behavioral signal has to update without forgetting recent attacks.',
+    ],
+    impact: [
+      'Sign-constrained learned fusion gave the best fused Recall@50 on LANL (0.374).',
+      'Clear answer to the research question: learning the fusion pays off only with constraints.',
+      'Submitted to COMP-SIF 2027 as a sole-author paper; later extended into CARTOGRAPH.',
+    ],
+    github: 'https://github.com/nagarjungowdakn13/CyberShieldNet',
+    paper: 'CyberShieldNet',
   },
   {
     id: 'llm-eval',
     title: 'hallueval — LLM Evaluation & Hallucination Reduction Study',
     tagline: 'Modular framework that scores LLM outputs on correctness, consistency, and grounding, and ranks prompt strategies by how little they hallucinate.',
     categories: ['AI/ML'],
-    featured: true,
     icon: Gauge,
     image:
       'https://raw.githubusercontent.com/nagarjungowdakn13/LLM-Evaluation-and-Prompt-Optimization-Framework-/main/assets/screenshots/dashboard-top.png',
@@ -233,43 +274,45 @@ const PROJECTS: Project[] = [
     github: 'https://github.com/nagarjungowdakn13/LLM-Evaluation-and-Prompt-Optimization-Framework-',
   },
   {
-    id: 'cybershieldnet',
-    title: 'CyberShieldNet — Multi-modal Threat Intelligence',
-    tagline: 'Fuses graph, temporal, and behavioral signals into a unified risk score.',
-    categories: ['Security', 'AI/ML'],
-    featured: true,
-    icon: Shield,
-    image: 'https://raw.githubusercontent.com/nagarjungowdakn13/CyberShieldNet/main/docs/screenshots/overview.png',
+    id: 'rag-qa',
+    title: 'RAG-based AI Question Answering System',
+    tagline: 'Production-grade retrieval pipeline with FastAPI, FAISS, and HuggingFace embeddings.',
+    categories: ['AI/ML', 'Backend'],
+    icon: Brain,
+    image:
+      'https://raw.githubusercontent.com/nagarjungowdakn13/RAG-based-AI-Question-Answering-System/main/docs/images/dashboard-overview.png',
     problem:
-      'Threat detection systems usually look at one signal in isolation — IP reputation, login patterns, or graph connectivity. Real attackers light up multiple signals weakly. A single-modality system either misses them or floods analysts with false positives.',
+      'Out-of-the-box LLMs hallucinate confidently on private or domain-specific knowledge. Teams need answers grounded in their own documents — with citations, not vibes.',
     approach: [
-      'Built three independent feature extractors: graph (entity relationships), temporal (sequence patterns), behavioral (per-user baselines).',
-      'Fused them through a weighted scoring model that produces a single calibrated risk score per entity.',
-      'Surfaced the top contributors per score so an analyst can see *why* an entity got flagged, not just that it did.',
+      'Chunked source documents with overlap to preserve context across boundaries.',
+      'Generated dense embeddings via HuggingFace sentence-transformers and indexed them in FAISS for sub-100ms vector search.',
+      'Wrapped retrieval + answer synthesis behind a FastAPI service with typed request/response schemas.',
+      'Added a hallucination guardrail: answers cite the chunks they were grounded in, and questions with no high-similarity matches return "I don\'t know" instead of inventing.',
     ],
     architecture: [
-      'Raw events → 3 parallel feature pipelines (graph / temporal / behavioral)',
-      'Per-modality risk scores → fusion layer → unified score',
-      'Explainability layer surfaces top contributing features',
+      'Client → FastAPI /ask endpoint',
+      'Embed query (sentence-transformers) → FAISS top-k retrieval',
+      'Re-rank + assemble context window → LLM completion',
+      'Response = { answer, sources[], confidence } returned to client',
     ],
-    stack: ['Python', 'NetworkX', 'pandas', 'scikit-learn', 'NumPy'],
+    stack: ['Python', 'FastAPI', 'FAISS', 'HuggingFace', 'sentence-transformers', 'Docker'],
     challenges: [
-      'Calibrating modalities so a strong single signal doesn\'t drown out a weak-but-correlated multi-signal pattern.',
-      'Defining "behavior" rigorously: per-user baselines drift over time, so the baseline itself has to be updated without forgetting recent attacks.',
+      'Tuning chunk size + overlap — too small loses context, too large dilutes the embedding signal.',
+      'Building a guardrail that distinguishes "low-confidence answer" from "no answer", instead of letting the model fill the gap.',
+      'Keeping the index reproducible: deterministic chunking, versioned embeddings, and rebuild scripts.',
     ],
     impact: [
-      'Reduces analyst alert fatigue by surfacing fused, prioritized risks.',
-      'Explainable scores — every flag comes with its top contributors.',
-      'Modular: each modality can be swapped or extended independently.',
+      'Source-grounded answers traceable to original document chunks.',
+      'Modular pipeline — embedding model, vector store, and LLM are swappable.',
+      'Containerized for reproducible deployment.',
     ],
-    github: 'https://github.com/nagarjungowdakn13/CyberShieldNet',
+    github: 'https://github.com/nagarjungowdakn13/RAG-based-AI-Question-Answering-System',
   },
   {
     id: 'network-anomaly',
     title: 'Network Anomaly Detection Workbench',
     tagline: 'Streamlit + Isolation Forest pipeline for real-time monitoring with drift tracking.',
     categories: ['Security', 'AI/ML'],
-    featured: true,
     icon: Activity,
     image:
       'https://raw.githubusercontent.com/nagarjungowdakn13/Network-Anamoly-Detection/main/docs/screenshots/overview.png',
@@ -300,6 +343,7 @@ const PROJECTS: Project[] = [
   },
   {
     id: 'windows-automation',
+    minor: true,
     title: 'Windows Desktop Automation Framework',
     tagline: 'FastAPI-driven task pipeline with CLI, audit logs, and a live dashboard.',
     categories: ['Backend'],
@@ -332,40 +376,8 @@ const PROJECTS: Project[] = [
     github: 'https://github.com/nagarjungowdakn13/Windows-Desktop-Automation-Framework',
   },
   {
-    id: 'fraud-detection',
-    title: 'xai-fraud-detection — Real-Time Explainable Fraud Detection Platform',
-    tagline: 'Streaming microservices platform combining ensemble ML, graph learning, and SHAP explanations for transaction fraud.',
-    categories: ['AI/ML', 'Backend'],
-    icon: AlertTriangle,
-    problem:
-      'Fraud rings hide in the relationships between users and merchants, not in single transactions — and a fraud score is useless in a dispute if nobody can explain it.',
-    approach: [
-      'Combined an ensemble (Isolation Forest, Random Forest, autoencoder) with a GraphSAGE edge classifier over user–merchant interactions, plus Neo4j community detection for fraud rings.',
-      'Streamed transactions through Kafka and Flink so scoring happens as events arrive, not in nightly batches.',
-      'Attached SHAP feature attributions to every decision, with rule-based, temporal, and behavioral context layers.',
-      'Closed the loop with analyst case queues whose resolved labels feed online retraining, with score-drift tracking.',
-    ],
-    architecture: [
-      'Kafka ingestion → Flink streaming aggregates → ML engine (ensemble + GraphSAGE)',
-      'Neo4j graph store → fraud-ring mining and interactive graph view',
-      'Flask API (JWT multi-tenant isolation) → React/Vite analyst dashboard and case manager',
-      'Benchmark module: k-fold runs, bootstrap CIs, DeLong / McNemar tests, calibration plots',
-    ],
-    stack: ['Python', 'Flask', 'React', 'Kafka', 'Flink', 'Neo4j', 'MongoDB', 'PyTorch Geometric', 'scikit-learn', 'SHAP', 'Docker'],
-    challenges: [
-      'Retracted earlier headline numbers (accuracy, latency, false-positive reduction) that the repository could not reproduce, and rebuilt evaluation around committed benchmark artifacts instead.',
-      'Imbalanced data makes ROC-AUC flattering: the ULB baseline reached ROC-AUC 0.980 but only 4.6% precision at the default 0.5 threshold, so the benchmark reports PR-AUC, precision/recall at fixed operating points, and calibration instead.',
-      'On IEEE-CIS the baseline caught no fraud at a 0.5 threshold despite ROC-AUC 0.749 — a direct argument for threshold selection by cost, not by default.',
-    ],
-    impact: [
-      'Baseline benchmarks on two public datasets: ULB (ROC-AUC 0.980, PR-AUC 0.638) and IEEE-CIS (ROC-AUC 0.749, PR-AUC 0.123).',
-      'Every fraud decision ships with a plain-language SHAP explanation for analysts and dispute handling.',
-      'Multi-tenant isolation, audit trails, and GDPR retention and erasure jobs built into the platform.',
-    ],
-    github: 'https://github.com/nagarjungowdakn13/xai-fraud-detection',
-  },
-  {
     id: 'network-monitoring',
+    minor: true,
     title: 'Network Monitoring and Automation Tool',
     tagline: 'Live device telemetry, alerting, and automated remediation across a multi-host network.',
     categories: ['Backend', 'Security'],
@@ -424,6 +436,8 @@ export default function Projects({ darkMode }: ProjectsProps) {
     if (filter === 'All') return PROJECTS;
     return PROJECTS.filter((p) => p.categories.includes(filter));
   }, [filter]);
+  const main = visible.filter((p) => !p.minor);
+  const minor = visible.filter((p) => p.minor);
 
   return (
     <section
@@ -448,8 +462,8 @@ export default function Projects({ darkMode }: ProjectsProps) {
               darkMode ? 'text-cream-soft' : 'text-ink-soft'
             }`}
           >
-            Each project below ships with the reasoning behind it — the problem, the approach, what was
-            measured, and what I'd do differently next time.
+            Research platforms behind my papers. Each one comes with its reasoning: the problem, the
+            approach, what was measured, and what didn't work.
           </p>
         </div>
 
@@ -479,8 +493,9 @@ export default function Projects({ darkMode }: ProjectsProps) {
 
         {/* Cards */}
         <div className="grid md:grid-cols-2 gap-5">
-          {visible.map((p) => {
+          {main.map((p) => {
             const isOpen = expanded === p.id;
+            const paper = p.paper ? PUBLICATIONS.find((pub) => pub.title.startsWith(p.paper!)) : undefined;
             return (
               <article
                 key={p.id}
@@ -567,6 +582,19 @@ export default function Projects({ darkMode }: ProjectsProps) {
                         <Github size={15} />
                         Code
                       </a>
+                      {paper && (
+                        <a
+                          href={paper.url ?? '#publications'}
+                          {...(paper.url ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                          title={paper.title}
+                          className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                            darkMode ? 'text-brass hover:text-brass/80' : 'text-gold hover:text-gold/80'
+                          }`}
+                        >
+                          <FileText size={15} />
+                          Paper ({paper.status})
+                        </a>
+                      )}
                       {p.liveUrl && (
                         <a
                           href={p.liveUrl}
@@ -633,6 +661,34 @@ export default function Projects({ darkMode }: ProjectsProps) {
             );
           })}
         </div>
+
+        {/* Smaller engineering projects */}
+        {minor.length > 0 && (
+          <div className="mt-14">
+            <p className={`kicker mb-4 ${darkMode ? 'text-brass' : 'text-gold'}`}>Other engineering work</p>
+            <ul className={`divide-y border-y ${darkMode ? 'divide-hairline-dark border-hairline-dark' : 'divide-hairline border-hairline'}`}>
+              {minor.map((p) => (
+                <li key={p.id} className="py-4 flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 sm:gap-6">
+                  <div>
+                    <h3 className={`text-sm font-semibold ${darkMode ? 'text-cream' : 'text-ink'}`}>{p.title}</h3>
+                    <p className={`text-sm ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>{p.tagline}</p>
+                  </div>
+                  <a
+                    href={p.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex items-center gap-1.5 text-sm font-medium flex-shrink-0 transition-colors ${
+                      darkMode ? 'text-cream-soft hover:text-cream' : 'text-ink-soft hover:text-ink'
+                    }`}
+                  >
+                    <Github size={15} />
+                    Code
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* See more on GitHub */}
         <div className="mt-12">

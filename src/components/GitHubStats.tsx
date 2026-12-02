@@ -94,7 +94,7 @@ export default function GitHubStats({ darkMode }: GitHubStatsProps) {
     <section
       id="github"
       className={`py-24 border-t ${
-        darkMode ? 'bg-charcoal-soft border-hairline-dark' : 'bg-paper-soft border-hairline'
+        darkMode ? 'bg-charcoal border-hairline-dark' : 'bg-paper border-hairline'
       } transition-colors duration-300`}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">

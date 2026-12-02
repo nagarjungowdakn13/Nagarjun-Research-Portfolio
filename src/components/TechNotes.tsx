@@ -6,6 +6,7 @@ import {
   ChevronUp,
   ServerCog,
   ShieldCheck,
+  type LucideIcon,
 } from 'lucide-react';
 
 interface TechNotesProps {
@@ -14,7 +15,7 @@ interface TechNotesProps {
 
 interface Note {
   id: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: LucideIcon;
   tag: string;
   title: string;
   readTime: string;
@@ -282,7 +283,7 @@ export default function TechNotes({ darkMode }: TechNotesProps) {
     <section
       id="notes"
       className={`py-24 border-t ${
-        darkMode ? 'bg-charcoal border-hairline-dark' : 'bg-paper border-hairline'
+        darkMode ? 'bg-charcoal-soft border-hairline-dark' : 'bg-paper-soft border-hairline'
       } transition-colors duration-300`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -297,8 +298,8 @@ export default function TechNotes({ darkMode }: TechNotesProps) {
             Things I've learned the hard way
           </h2>
           <p className={`text-base leading-relaxed ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>
-            Long-form notes on RAG, automation design, and ML in production — the stuff you only
-            learn by shipping it and debugging it on a Sunday night.
+            Long-form notes on grounding, drift, and building systems that keep working, written
+            from what broke in my own projects.
           </p>
         </div>
 

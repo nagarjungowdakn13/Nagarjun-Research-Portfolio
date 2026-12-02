@@ -1,4 +1,4 @@
-import { Atom, Brain, Cloud, Code2, Database, GitBranch, ServerCog, ShieldCheck } from 'lucide-react';
+import { Atom, Brain, Database, FlaskConical, GitBranch, ServerCog, ShieldCheck, type LucideIcon } from 'lucide-react';
 
 interface SkillsProps {
   darkMode: boolean;
@@ -6,99 +6,87 @@ interface SkillsProps {
 
 interface SkillGroup {
   category: string;
-  icon: React.ComponentType<{ size?: number; className?: string }>;
+  icon: LucideIcon;
   description: string;
   skills: { name: string; strong?: boolean }[];
 }
 
 const SKILL_GROUPS: SkillGroup[] = [
   {
-    category: 'AI / ML',
+    category: 'Machine Learning',
     icon: Brain,
-    description: 'Where I spend most of my time. Pipelines, eval, grounding.',
+    description: 'Models and frameworks I train, ablate, and compare in my papers.',
     skills: [
-      { name: 'RAG / Vector Search', strong: true },
-      { name: 'LLM Evaluation', strong: true },
-      { name: 'Embeddings (HF / sentence-transformers)' },
-      { name: 'FAISS' },
-      { name: 'TensorFlow' },
+      { name: 'PyTorch', strong: true },
       { name: 'scikit-learn', strong: true },
-      { name: 'Isolation Forest / Autoencoders' },
-      { name: 'Prompt Engineering' },
+      { name: 'LightGBM / XGBoost' },
+      { name: 'Graph Neural Networks (GraphSAGE / GAT)' },
+      { name: 'Multi-Agent Reinforcement Learning' },
+      { name: 'LoRA / Parameter-Efficient Fine-Tuning' },
+      { name: 'Hugging Face Transformers' },
+      { name: 'RAG / LLM Evaluation' },
     ],
   },
   {
-    category: 'Backend',
-    icon: ServerCog,
-    description: 'API design, async workers, clean service boundaries.',
+    category: 'Reliability & Evaluation',
+    icon: FlaskConical,
+    description: 'How I decide whether a result is real: uncertainty, shift, and statistics.',
     skills: [
-      { name: 'Python', strong: true },
-      { name: 'FastAPI', strong: true },
-      { name: 'Flask' },
-      { name: 'Node.js / Express' },
-      { name: 'REST API Design' },
-      { name: 'WebSockets' },
-      { name: 'Java' },
-    ],
-  },
-  {
-    category: 'Data',
-    icon: Database,
-    description: 'Wrangling, indexing, and getting clean signal out of messy data.',
-    skills: [
-      { name: 'pandas', strong: true },
-      { name: 'NumPy', strong: true },
-      { name: 'SQL', strong: true },
-      { name: 'MongoDB' },
-      { name: 'FAISS / Vector stores' },
-      { name: 'Matplotlib / Seaborn' },
+      { name: 'Conformal Prediction / Risk Control', strong: true },
+      { name: 'Statistical Testing (bootstrap CIs, permutation)', strong: true },
+      { name: 'Drift Detection (CUSUM)' },
+      { name: 'Explainability (SHAP / TreeSHAP)' },
+      { name: 'Ablations & Multi-Seed Experiments' },
+      { name: 'Hessian Analysis (power iteration, Hutchinson)' },
     ],
   },
   {
     category: 'Security & Networking',
     icon: ShieldCheck,
-    description: 'Anomaly detection, threat scoring, autonomous response, and live monitoring.',
+    description: 'Intrusion detection, incident correlation, and autonomous response.',
     skills: [
-      { name: 'Network Anomaly Detection', strong: true },
-      { name: 'Autonomous Threat Detection & Response' },
-      { name: 'Graph / Temporal Correlation' },
-      { name: 'Multi-modal threat scoring' },
-      { name: 'Drift monitoring' },
+      { name: 'Network Intrusion Detection', strong: true },
+      { name: 'Suricata / Flow Telemetry' },
+      { name: 'MITRE ATT&CK Mapping' },
+      { name: 'Graph / Temporal Alert Correlation' },
+      { name: 'IDS Benchmarks (NSL-KDD, UNSW-NB15, CIC-IDS)' },
     ],
   },
   {
     category: 'Quantum & Cryptography',
     icon: Atom,
-    description: 'Applied post-quantum cryptography and quantum risk assessment.',
+    description: 'Post-quantum cryptography benchmarking and quantum ML experiments.',
     skills: [
-      { name: 'Post-Quantum Cryptography (ML-KEM / ML-DSA)', strong: true },
-      { name: 'Qiskit / Quantum Simulation' },
+      { name: 'Post-Quantum Cryptography (ML-KEM / ML-DSA / SLH-DSA)', strong: true },
+      { name: 'Qiskit / Noisy Quantum Simulation' },
       { name: 'Cryptographic Agility' },
-      { name: 'SHAP / Explainable AI' },
     ],
   },
   {
-    category: 'Frontend',
-    icon: Code2,
-    description: 'Enough React to ship full-stack systems end-to-end.',
+    category: 'Languages & Data',
+    icon: Database,
+    description: 'Everyday languages and data tools.',
     skills: [
-      { name: 'React' },
+      { name: 'Python', strong: true },
+      { name: 'SQL', strong: true },
+      { name: 'Java' },
       { name: 'TypeScript' },
-      { name: 'Tailwind CSS' },
-      { name: 'Streamlit', strong: true },
-      { name: 'Vite' },
+      { name: 'pandas / NumPy / SciPy', strong: true },
+      { name: 'PostgreSQL / Redis / MongoDB' },
+      { name: 'Matplotlib / Seaborn' },
     ],
   },
   {
-    category: 'DevOps & Tooling',
-    icon: Cloud,
-    description: 'How code gets out of my laptop reliably.',
+    category: 'Systems & Tooling',
+    icon: ServerCog,
+    description: 'What I use to build research platforms and run experiments reproducibly.',
     skills: [
+      { name: 'FastAPI / Flask', strong: true },
       { name: 'Docker', strong: true },
       { name: 'Git / GitHub', strong: true },
       { name: 'Linux / Shell' },
-      { name: 'AWS (basics)' },
-      { name: 'CI workflows' },
+      { name: 'React' },
+      { name: 'LaTeX' },
     ],
   },
 ];
@@ -115,11 +103,11 @@ const ENGINEERING_PRACTICES = [
   },
   {
     icon: ServerCog,
-    title: 'Performance',
+    title: 'Reproducibility',
     points: [
-      'Profile before optimizing — vectorized pandas / NumPy operations',
-      'FAISS sub-100ms vector search at index sizes I work with',
-      'Async I/O in FastAPI services to avoid blocking on slow LLM calls',
+      'Fixed seeds and multiple runs per configuration, reported with variance',
+      'Every number in a paper traces back to a committed script and output',
+      'Negative and failed results are reported, not dropped',
     ],
   },
   {
@@ -213,7 +201,7 @@ export default function Skills({ darkMode }: SkillsProps) {
               darkMode ? 'text-cream' : 'text-ink'
             }`}
           >
-            Engineering practices
+            Research &amp; engineering practices
           </h3>
         </div>
 

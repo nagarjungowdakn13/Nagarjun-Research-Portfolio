@@ -1,14 +1,15 @@
-import { Code2, Github, Linkedin, Mail } from 'lucide-react';
+import { Code2, Github, GraduationCap, Linkedin, Mail } from 'lucide-react';
+import { PROFILE } from '../data/profile';
 
 interface FooterProps {
   darkMode: boolean;
 }
 
 const SOCIAL = {
-  github: 'https://github.com/nagarjungowdakn13',
-  linkedin: 'https://www.linkedin.com/in/nagarjun-gowda-k-n-743830397/',
-  leetcode: 'https://leetcode.com/u/nagarjunkn/',
-  email: 'mailto:nagarjungowdakn2005@gmail.com',
+  github: PROFILE.github,
+  linkedin: PROFILE.linkedin,
+  leetcode: PROFILE.leetcode,
+  email: `mailto:${PROFILE.email}`,
 };
 
 export default function Footer({ darkMode }: FooterProps) {
@@ -27,11 +28,28 @@ export default function Footer({ darkMode }: FooterProps) {
               Nagarjun Gowda K N
             </p>
             <p className={`text-xs mt-0.5 ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>
-              Built with React, TypeScript &amp; Tailwind
+              Applying to MS in Computer Science, Fall 2027 ·{' '}
+              <a href={SOCIAL.email} className="underline underline-offset-2 hover:opacity-80">
+                {PROFILE.email}
+              </a>
             </p>
           </div>
 
           <div className="flex items-center gap-1">
+            {PROFILE.scholar && (
+              <a
+                href={PROFILE.scholar}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Google Scholar"
+                title="Google Scholar"
+                className={`p-2 rounded-md transition-colors ${
+                  darkMode ? 'text-cream-soft hover:text-cream hover:bg-white/5' : 'text-ink-soft hover:text-ink hover:bg-paper-soft'
+                }`}
+              >
+                <GraduationCap size={17} />
+              </a>
+            )}
             <a
               href={SOCIAL.github}
               target="_blank"

@@ -1,5 +1,5 @@
 import { ArrowUpRight } from 'lucide-react';
-import { PUBLICATIONS, type Publication, type PublicationStatus } from '../data/publications';
+import { MY_NAME, PUBLICATIONS, type Publication, type PublicationStatus } from '../data/publications';
 
 interface PublicationsProps {
   darkMode: boolean;
@@ -35,7 +35,8 @@ export default function Publications({ darkMode }: PublicationsProps) {
             Publications
           </h2>
           <p className={`text-base leading-relaxed ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>
-            Papers published, accepted, and under review. Click a card to read the paper.
+            Published, accepted, and under-review papers in reliable machine learning and security. I am
+            first author on every paper. Click a card to read the paper.
           </p>
         </div>
 
@@ -103,7 +104,18 @@ function PublicationCard({
         )}
       </div>
 
-      <span className={`kicker mb-2 ${statusStyle(pub.status, darkMode)}`}>{pub.status}</span>
+      <div className="flex flex-wrap items-center gap-2 mb-2">
+        <span className={`kicker ${statusStyle(pub.status, darkMode)}`}>{pub.status}</span>
+        {pub.presented && (
+          <span
+            className={`px-1.5 py-0.5 rounded border text-[10px] font-medium uppercase tracking-wide ${
+              darkMode ? 'border-brass/40 text-brass' : 'border-gold/40 text-gold'
+            }`}
+          >
+            Presented
+          </span>
+        )}
+      </div>
 
       <h3
         className={`font-serif text-[15px] font-medium leading-snug mb-2 transition-colors duration-200 ${
@@ -116,7 +128,7 @@ function PublicationCard({
       </h3>
 
       <p className={`text-xs leading-relaxed ${darkMode ? 'text-cream-soft' : 'text-ink-soft'}`}>
-        {pub.authors}
+        <Authors authors={pub.authors} darkMode={darkMode} />
       </p>
 
       {pub.summary && (
@@ -132,6 +144,11 @@ function PublicationCard({
             {[pub.venue, pub.year].filter(Boolean).join(' · ')}
           </p>
         )}
+        {pub.doi && (
+          <p className={`text-[11px] font-mono mt-1 break-all ${darkMode ? 'text-cream-soft/60' : 'text-ink-soft/60'}`}>
+            doi:{pub.doi}
+          </p>
+        )}
         {!isLink && (
           <p className={`text-[11px] italic mt-1 ${darkMode ? 'text-cream-soft/60' : 'text-ink-soft/60'}`}>
             Link coming soon
@@ -139,5 +156,23 @@ function PublicationCard({
         )}
       </div>
     </Tag>
+  );
+}
+
+function Authors({ authors, darkMode }: { authors: string; darkMode: boolean }) {
+  const names = authors.split(',').map((n) => n.trim());
+  return (
+    <>
+      {names.map((name, i) => (
+        <span key={name}>
+          {name === MY_NAME ? (
+            <strong className={`font-semibold ${darkMode ? 'text-cream' : 'text-ink'}`}>{name}</strong>
+          ) : (
+            name
+          )}
+          {i < names.length - 1 ? ', ' : ''}
+        </span>
+      ))}
+    </>
   );
 }

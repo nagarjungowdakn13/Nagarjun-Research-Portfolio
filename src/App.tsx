@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import About from './components/About';
+import Education from './components/Education';
 import Footer from './components/Footer';
 import GitHubStats from './components/GitHubStats';
 import Header from './components/Header';
@@ -47,16 +48,19 @@ function App() {
             <Publications darkMode={darkMode} />
           </Reveal>
           <Reveal>
+            <Education darkMode={darkMode} />
+          </Reveal>
+          <Reveal>
             <Projects darkMode={darkMode} />
           </Reveal>
           <Reveal>
             <Skills darkMode={darkMode} />
           </Reveal>
           <Reveal>
-            <GitHubStats darkMode={darkMode} />
+            <TechNotes darkMode={darkMode} />
           </Reveal>
           <Reveal>
-            <TechNotes darkMode={darkMode} />
+            <GitHubStats darkMode={darkMode} />
           </Reveal>
         </main>
         <Footer darkMode={darkMode} />
