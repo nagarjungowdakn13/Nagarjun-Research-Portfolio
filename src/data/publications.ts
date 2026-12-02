@@ -44,7 +44,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: '2nd Int. Conf. Computing for Sustainability and Intelligent Future (COMP-SIF), IEEE Xplore',
     status: 'Published',
     year: '2026',
-    url: 'https://drive.google.com/file/d/11MfI-jQ5oRAMwZd2ja010L3kqB-zll5R/view?usp=sharing',
+    url: 'https://ieeexplore.ieee.org/document/11481940',
   },
   {
     title: 'Energy-Aware Adaptive Inference for Computationally Efficient Deep Learning',
@@ -52,7 +52,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: '2nd Int. Conf. Next Generation Electronics (NEleX), IEEE Xplore',
     status: 'Published',
     year: '2026',
-    url: 'https://drive.google.com/file/d/1JbNV6qpNEG6CB0o-NpY4VSvYrWfQ2BU3/view?usp=sharing',
+    url: 'https://ieeexplore.ieee.org/document/11590454',
   },
   {
     title: 'Scale-Invariant Sharpness Measures and Their Impact on Generalization in Deep Neural Networks',
@@ -60,7 +60,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'IEEE I4C 2026',
     status: 'Published',
     year: '2026',
-    url: 'https://drive.google.com/file/d/1j2OEY8RzSiDe6zvgUwpUkaV7TEdvvDzx/view?usp=sharing',
+    url: 'https://ieeexplore.ieee.org/document/11760152',
   },
   {
     title:
