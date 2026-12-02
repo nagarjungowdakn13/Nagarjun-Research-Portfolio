@@ -57,8 +57,8 @@ export const PUBLICATIONS: Publication[] = [
   {
     title: 'Scale-Invariant Sharpness Measures and Their Impact on Generalization in Deep Neural Networks',
     authors: 'Nagarjun Gowda K N, Jayaraj U B, Muthukumaran L',
-    venue: 'IEEE I4C 2026 (presented)',
-    status: 'Accepted',
+    venue: 'IEEE I4C 2026',
+    status: 'Published',
     year: '2026',
     url: 'https://drive.google.com/file/d/1j2OEY8RzSiDe6zvgUwpUkaV7TEdvvDzx/view?usp=sharing',
   },
@@ -66,7 +66,7 @@ export const PUBLICATIONS: Publication[] = [
     title:
       'AgentShield: A Cooperative Multi-Agent Reinforcement Learning Framework for Autonomous Detection and Response to Novel Network Intrusions',
     authors: 'Nagarjun Gowda K N, Dhanalakshmi B K, Anusha K L',
-    venue: 'IEEE International Flagship Conference, NKCon-2K26',
+    venue: 'IEEE International Flagship Conference, NKCon-2K26 (presented)',
     status: 'Accepted',
     year: '2026',
     url: 'https://drive.google.com/file/d/1dRZEEGxu5JasvM3Ywwg1KsZ_Db61LK8L/view?usp=sharing',
@@ -75,7 +75,7 @@ export const PUBLICATIONS: Publication[] = [
     title:
       'Clinical and Linguistic Metrics Converge on Distinct Timescales: A Lightweight Dual-Adapter Framework for Chest X-Ray Report Generation',
     authors: 'Nagarjun Gowda K N, Ashwini N',
-    venue: 'IEEE International Flagship Conference, NKCon-2K26',
+    venue: 'International Conference on Smart Systems for Applications in Electrical Sciences (ICSSES 2026) (presented)',
     status: 'Accepted',
     year: '2026',
     url: 'https://drive.google.com/file/d/1Pdt0ZfYXnVMDf8kE7jsr2gzchhlgL-_J/view?usp=sharing',
@@ -103,7 +103,7 @@ export const PUBLICATIONS: Publication[] = [
       'CausalStress: Counterfactual Stress Testing and Causal-Consistency Evaluation for Multivariate Time-Series Forecasters',
     authors: 'Nagarjun Gowda K N, Yashwanth K R',
     venue: '4th Int. Conf. Data Science and Information System (ICDSIS-2027)',
-    status: 'Under Review',
+    status: 'Accepted',
     year: '2026',
     url: 'https://drive.google.com/file/d/1Js34U5Pc3ou1AQbaWMjBI0JbFESxcXjx/view?usp=sharing',
   },
@@ -125,7 +125,7 @@ export const PUBLICATIONS: Publication[] = [
     title: 'Quantum-Enhanced Graph Learning for Zero-Day Attack Detection under Distribution Shift',
     authors: 'Nagarjun Gowda K N, Nakul B, Jayanth Gopala V',
     venue: 'NQComp 2027',
-    status: 'Submitted',
+    status: 'Accepted',
     year: '2026',
   },
 ];
