@@ -87,7 +87,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'Expert Systems with Applications (Elsevier)',
     status: 'Under Review',
     year: '2026',
-    url: 'https://drive.google.com/file/d/17Oau1a5MdyR4i9XQB24hH4LH09e_6z5m/view?usp=sharing',
+    url: 'https://drive.google.com/file/d/1OdMkNS5J4E1M-3Pjn9CBHifU1iPmuks3/view?usp=sharing',
   },
   {
     title:
@@ -96,7 +96,7 @@ export const PUBLICATIONS: Publication[] = [
     venue: 'IEEE Access',
     status: 'Under Review',
     year: '2026',
-    url: 'https://drive.google.com/file/d/1GZzIqTNsFcs-8JwbEadV55Mftor6BeXA/view?usp=sharing',
+    url: 'https://drive.google.com/file/d/10i3hQAc_XXSbFwsbXZNq0dIuMm1qqb_k/view?usp=sharing',
   },
   {
     title:
